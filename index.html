@@ -82,10 +82,10 @@
 
       <!-- ==================== TAB 1: INÍCIO (CONTAGEM) ==================== -->
       <section id="tab-home" class="tab-content active space-y-4">
-        <!-- Hero Countdown Card (Atualizado) -->
+        <!-- Hero Countdown Card -->
         <div class="relative overflow-hidden rounded-3xl shadow-xl shadow-emerald-950/25 border border-white/15">
-          <!-- Foto do Sítio de Fundo -->
-          <img id="hero-photo" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80" alt="Sítio Recanto" class="absolute inset-0 w-full h-full object-cover" />
+          <!-- Foto genérica fixa de sítio com piscina -->
+          <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80" alt="Sítio Recanto com piscina" class="absolute inset-0 w-full h-full object-cover" />
           <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-emerald-950/75 to-slate-950/90"></div>
 
           <div class="relative z-10 p-5 text-white">
@@ -93,9 +93,6 @@
               <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/15 backdrop-blur-md border border-white/20 px-2.5 py-1 rounded-full">
                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> 19 a 21 de Fev, 2027
               </span>
-              <button onclick="changeHeroPhoto()" class="inline-flex items-center gap-1 text-[10px] font-semibold bg-black/30 hover:bg-black/50 backdrop-blur-md border border-white/15 px-2 py-1 rounded-full transition" title="Colar URL da foto do Airbnb">
-                <i data-lucide="image" class="w-3 h-3"></i> Foto
-              </button>
             </div>
 
             <div class="mt-4 text-center">
@@ -454,7 +451,6 @@
     const STORAGE_KEY = "recanto_2027_state_v1";
 
     const defaultState = {
-      heroPhoto: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80",
       hospedagem: {
         nome: "Sítio Recanto",
         endereco: "Rua Vereador Nelson Sebben - São Roque - SP",
@@ -555,14 +551,6 @@
       localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
     };
 
-    window.changeHeroPhoto = () => {
-      const url = prompt("Cole o link direto (URL) da foto do sítio no Airbnb:", state.heroPhoto || "");
-      if (url && url.trim()) {
-        state.heroPhoto = url.trim();
-        saveState();
-      }
-    };
-
     window.updateField = (path, value) => {
       const keys = path.split(".");
       let obj = state;
@@ -658,13 +646,6 @@
     };
 
     // Renders
-    function renderHero() {
-      const img = document.getElementById("hero-photo");
-      if (img && state.heroPhoto) {
-        img.src = state.heroPhoto;
-      }
-    }
-
     function renderHospedagem() {
       const h = state.hospedagem;
       document.getElementById("hosp-nome").value = h.nome || "Sítio Recanto";
@@ -859,7 +840,6 @@
     }
 
     function renderAll() {
-      renderHero();
       renderHospedagem();
       renderCarros();
       renderCompras();
