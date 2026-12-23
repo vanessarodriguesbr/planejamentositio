@@ -42,7 +42,7 @@
     * { -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      padding-bottom: 84px; /* espaço para bottom nav */
+      padding-bottom: 84px;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -52,7 +52,6 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Safe area for iPhone notch/home bar */
     .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
   </style>
 </head>
@@ -83,33 +82,43 @@
 
       <!-- ==================== TAB 1: INÍCIO (CONTAGEM) ==================== -->
       <section id="tab-home" class="tab-content active space-y-4">
-        <!-- Hero Countdown Card -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 text-white p-5 shadow-lg shadow-emerald-900/20">
-          <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl"></div>
-          <div class="relative z-10">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/20 backdrop-blur-sm px-2.5 py-1 rounded-full">
-              <i data-lucide="calendar" class="w-3.5 h-3.5"></i> 19 a 21 de Fev, 2027
-            </span>
-            <h2 class="text-xl font-extrabold mt-3 leading-tight">Contagem Regressiva<br>São Roque - SP</h2>
-            <p class="text-xs text-emerald-50/90 mt-1">Saída da Av. Aricanduva • Check-in sexta às 18h</p>
+        <!-- Hero Countdown Card (Atualizado) -->
+        <div class="relative overflow-hidden rounded-3xl shadow-xl shadow-emerald-950/25 border border-white/15">
+          <!-- Foto do Sítio de Fundo -->
+          <img id="hero-photo" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80" alt="Sítio Recanto" class="absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-b from-slate-950/55 via-emerald-950/75 to-slate-950/90"></div>
+
+          <div class="relative z-10 p-5 text-white">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/15 backdrop-blur-md border border-white/20 px-2.5 py-1 rounded-full">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i> 19 a 21 de Fev, 2027
+              </span>
+              <button onclick="changeHeroPhoto()" class="inline-flex items-center gap-1 text-[10px] font-semibold bg-black/30 hover:bg-black/50 backdrop-blur-md border border-white/15 px-2 py-1 rounded-full transition" title="Colar URL da foto do Airbnb">
+                <i data-lucide="image" class="w-3 h-3"></i> Foto
+              </button>
+            </div>
+
+            <div class="mt-4 text-center">
+              <h2 class="text-xl font-extrabold tracking-tight drop-shadow-sm">Sua viagem começará em</h2>
+            </div>
 
             <!-- Countdown Grid -->
-            <div class="grid grid-cols-4 gap-2 mt-5">
-              <div class="bg-black/20 backdrop-blur-sm rounded-2xl p-2.5 text-center border border-white/10">
+            <div class="grid grid-cols-4 gap-2 mt-4">
+              <div class="bg-white/12 backdrop-blur-md rounded-2xl p-2.5 text-center border border-white/20 shadow-inner">
                 <div id="cd-days" class="text-2xl font-extrabold tabular-nums">00</div>
-                <div class="text-[10px] uppercase tracking-wider text-emerald-100 mt-0.5">Dias</div>
+                <div class="text-[10px] uppercase tracking-wider text-emerald-200 mt-0.5 font-semibold">Dias</div>
               </div>
-              <div class="bg-black/20 backdrop-blur-sm rounded-2xl p-2.5 text-center border border-white/10">
+              <div class="bg-white/12 backdrop-blur-md rounded-2xl p-2.5 text-center border border-white/20 shadow-inner">
                 <div id="cd-hours" class="text-2xl font-extrabold tabular-nums">00</div>
-                <div class="text-[10px] uppercase tracking-wider text-emerald-100 mt-0.5">Horas</div>
+                <div class="text-[10px] uppercase tracking-wider text-emerald-200 mt-0.5 font-semibold">Horas</div>
               </div>
-              <div class="bg-black/20 backdrop-blur-sm rounded-2xl p-2.5 text-center border border-white/10">
+              <div class="bg-white/12 backdrop-blur-md rounded-2xl p-2.5 text-center border border-white/20 shadow-inner">
                 <div id="cd-mins" class="text-2xl font-extrabold tabular-nums">00</div>
-                <div class="text-[10px] uppercase tracking-wider text-emerald-100 mt-0.5">Min</div>
+                <div class="text-[10px] uppercase tracking-wider text-emerald-200 mt-0.5 font-semibold">Min</div>
               </div>
-              <div class="bg-black/20 backdrop-blur-sm rounded-2xl p-2.5 text-center border border-white/10">
+              <div class="bg-white/12 backdrop-blur-md rounded-2xl p-2.5 text-center border border-white/20 shadow-inner">
                 <div id="cd-secs" class="text-2xl font-extrabold tabular-nums">00</div>
-                <div class="text-[10px] uppercase tracking-wider text-emerald-100 mt-0.5">Seg</div>
+                <div class="text-[10px] uppercase tracking-wider text-emerald-200 mt-0.5 font-semibold">Seg</div>
               </div>
             </div>
           </div>
@@ -264,15 +273,21 @@
 
       <!-- ==================== TAB 3: DESLOCAMENTO ==================== -->
       <section id="tab-deslocamento" class="tab-content space-y-4">
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm flex items-start gap-3">
-          <div class="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
-            <i data-lucide="navigation" class="w-4 h-4"></i>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm space-y-2.5">
+          <div class="flex items-start gap-3">
+            <div class="p-2 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 shrink-0">
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+            </div>
+            <div class="text-xs">
+              <div class="font-bold">Rota de Saída → Destino</div>
+              <div class="text-slate-500 dark:text-slate-400 mt-0.5">Av. Aricanduva, 2621 (Vila Matilde, SP) → São Roque - SP</div>
+              <div class="text-[11px] text-amber-600 dark:text-amber-400 mt-1 font-medium">Estimativa ida+volta pedágio: R$ 19,20 (Raposo) ou ~R$ 36,40 (Castelo)</div>
+            </div>
           </div>
-          <div class="text-xs">
-            <div class="font-bold">Rota de Saída → Destino</div>
-            <div class="text-slate-500 dark:text-slate-400 mt-0.5">Av. Aricanduva, 2621 (Vila Matilde, SP) → São Roque - SP</div>
-            <div class="text-[11px] text-amber-600 dark:text-amber-400 mt-1 font-medium">Estimativa ida+volta pedágio: R$ 19,20 (Raposo) ou ~R$ 36,40 (Castelo)</div>
-          </div>
+          <!-- Link do Google Maps para o caminho -->
+          <a href="https://www.google.com/maps/dir/Avenida+Aricanduva,+2621,+Vila+Matilde,+S%C3%A3o+Paulo+-+SP/Rua+Vereador+Nelson+Sebben,+S%C3%A3o+Roque+-+SP" target="_blank" class="flex items-center justify-center gap-1.5 w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold active:scale-95 transition">
+            <i data-lucide="map" class="w-4 h-4"></i> Ver Rota no Google Maps
+          </a>
         </div>
 
         <!-- Pessoas Sem Carro -->
@@ -287,7 +302,7 @@
 
       <!-- ==================== TAB 4: COMPRAS ==================== -->
       <section id="tab-compras" class="tab-content space-y-4">
-        <!-- Cardápio Editável -->
+        <!-- Cardápio Editável (Atualizado: 4 refeições sem café) -->
         <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
@@ -295,18 +310,22 @@
             </h3>
             <span class="text-[10px] text-emerald-500 font-semibold">Editável</span>
           </div>
-          <div class="space-y-2 text-xs">
+          <div class="space-y-2.5 text-xs">
             <div>
-              <label class="font-bold text-slate-600 dark:text-slate-300 block mb-0.5">Sexta (chegada 18h - Jantar)</label>
-              <input id="menu-sexta" type="text" placeholder="Ex: Lanche / Churrasco leve..." class="w-full bg-slate-50 dark:bg-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" onchange="updateField('cardapio.sexta', this.value)" />
+              <label class="font-bold text-slate-600 dark:text-slate-300 block mb-0.5">Sexta - Jantar</label>
+              <input id="menu-sexta-jantar" type="text" placeholder="Ex: Lanche / Pizza / Cachorro-quente..." class="w-full bg-slate-50 dark:bg-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" onchange="updateField('cardapio.sextaJantar', this.value)" />
             </div>
             <div>
-              <label class="font-bold text-slate-600 dark:text-slate-300 block mb-0.5">Sábado (Café, Almoço e Jantar)</label>
-              <input id="menu-sabado" type="text" placeholder="Ex: Café completo, Churrasco, Pizza..." class="w-full bg-slate-50 dark:bg-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" onchange="updateField('cardapio.sabado', this.value)" />
+              <label class="font-bold text-slate-600 dark:text-slate-300 block mb-0.5">Sábado - Almoço</label>
+              <input id="menu-sabado-almoco" type="text" placeholder="Ex: Churrasco completo..." class="w-full bg-slate-50 dark:bg-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" onchange="updateField('cardapio.sabadoAlmoco', this.value)" />
             </div>
             <div>
-              <label class="font-bold text-slate-600 dark:text-slate-300 block mb-0.5">Domingo (Café e Almoço - saída 17h)</label>
-              <input id="menu-domingo" type="text" placeholder="Ex: Café da manhã, Macarronada..." class="w-full bg-slate-50 dark:bg-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" onchange="updateField('cardapio.domingo', this.value)" />
+              <label class="font-bold text-slate-600 dark:text-slate-300 block mb-0.5">Sábado - Jantar</label>
+              <input id="menu-sabado-jantar" type="text" placeholder="Ex: Strogonoff / Caldo / Pizza..." class="w-full bg-slate-50 dark:bg-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" onchange="updateField('cardapio.sabadoJantar', this.value)" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-600 dark:text-slate-300 block mb-0.5">Domingo - Almoço</label>
+              <input id="menu-domingo-almoco" type="text" placeholder="Ex: Macarronada / Galinhada..." class="w-full bg-slate-50 dark:bg-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" onchange="updateField('cardapio.domingoAlmoco', this.value)" />
             </div>
           </div>
         </div>
@@ -435,6 +454,7 @@
     const STORAGE_KEY = "recanto_2027_state_v1";
 
     const defaultState = {
+      heroPhoto: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80",
       hospedagem: {
         nome: "Sítio Recanto",
         endereco: "Rua Vereador Nelson Sebben - São Roque - SP",
@@ -442,14 +462,15 @@
         pagos: {}
       },
       carros: [
-        { id: 1, nome: "Carro 1", gasolina: 120, pedagio: 19.2, ocupantes: ["Vanessa", "Rodrigo", "Giulia"] },
-        { id: 2, nome: "Carro 2", gasolina: 120, pedagio: 19.2, ocupantes: ["Junior", "Matheus", "Letícia", "Giovanna"] },
-        { id: 3, nome: "Carro 3", gasolina: 120, pedagio: 19.2, ocupantes: ["Stefanni", "Paulo", "Marcela"] }
+        { id: 1, nome: "Carro 1", motorista: "", portaMalas: "", gasolina: 120, pedagio: 19.2, ocupantes: ["Vanessa", "Rodrigo", "Giulia"] },
+        { id: 2, nome: "Carro 2", motorista: "", portaMalas: "", gasolina: 120, pedagio: 19.2, ocupantes: ["Junior", "Matheus", "Letícia", "Giovanna"] },
+        { id: 3, nome: "Carro 3", motorista: "", portaMalas: "", gasolina: 120, pedagio: 19.2, ocupantes: ["Stefanni", "Paulo", "Marcela"] }
       ],
       cardapio: {
-        sexta: "Chegada 18h • Lanche ou Pizza",
-        sabado: "Café da manhã • Churrasco no almoço • Jantar leve",
-        domingo: "Café da manhã • Almoço rápido (saída 17h)"
+        sextaJantar: "Lanche / Pizza",
+        sabadoAlmoco: "Churrasco",
+        sabadoJantar: "",
+        domingoAlmoco: ""
       },
       compras: [
         { id: "c1", cat: "alimentacao", nome: "Carne para churrasco", qtd: "4kg", valor: 180, comprado: false },
@@ -466,6 +487,7 @@
     };
 
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultState);
+    if (!state.cardapio) state.cardapio = {};
     let currentCat = "alimentacao";
     let db = null;
     let tripRef = null;
@@ -482,6 +504,7 @@
       onSnapshot(tripRef, (snap) => {
         if (snap.exists()) {
           state = snap.data();
+          if (!state.cardapio) state.cardapio = {};
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
         } else {
@@ -532,10 +555,21 @@
       localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
     };
 
+    window.changeHeroPhoto = () => {
+      const url = prompt("Cole o link direto (URL) da foto do sítio no Airbnb:", state.heroPhoto || "");
+      if (url && url.trim()) {
+        state.heroPhoto = url.trim();
+        saveState();
+      }
+    };
+
     window.updateField = (path, value) => {
       const keys = path.split(".");
       let obj = state;
-      for (let i = 0; i < keys.length - 1; i++) obj = obj[keys[i]];
+      for (let i = 0; i < keys.length - 1; i++) {
+        if (!obj[keys[i]]) obj[keys[i]] = {};
+        obj = obj[keys[i]];
+      }
       obj[keys[keys.length - 1]] = value;
       saveState();
     };
@@ -549,7 +583,7 @@
     window.updateCarField = (carId, field, value) => {
       const car = state.carros.find(c => c.id === carId);
       if (car) {
-        car[field] = parseFloat(value) || 0;
+        car[field] = (field === "gasolina" || field === "pedagio") ? (parseFloat(value) || 0) : value;
         saveState();
       }
     };
@@ -557,6 +591,9 @@
     window.moveTravelerToCar = (name, targetCarId) => {
       state.carros.forEach(c => {
         c.ocupantes = (c.ocupantes || []).filter(p => p !== name);
+        if (c.motorista === name && Number(targetCarId) !== c.id) {
+          c.motorista = "";
+        }
       });
       if (targetCarId) {
         const target = state.carros.find(c => c.id === Number(targetCarId));
@@ -621,6 +658,13 @@
     };
 
     // Renders
+    function renderHero() {
+      const img = document.getElementById("hero-photo");
+      if (img && state.heroPhoto) {
+        img.src = state.heroPhoto;
+      }
+    }
+
     function renderHospedagem() {
       const h = state.hospedagem;
       document.getElementById("hosp-nome").value = h.nome || "Sítio Recanto";
@@ -674,6 +718,8 @@
         const total = (Number(c.gasolina) || 0) + (Number(c.pedagio) || 0);
         const qtd = (c.ocupantes || []).length;
         const porPessoa = qtd > 0 ? total / qtd : 0;
+        const driverOptions = (c.ocupantes || []).length ? c.ocupantes : TRAVELERS;
+
         return `
           <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
@@ -692,6 +738,15 @@
               </div>
             </div>
 
+            <!-- Selecionar Motorista -->
+            <div>
+              <label class="text-[10px] font-semibold text-slate-400 block mb-0.5">Motorista</label>
+              <select onchange="updateCarField(${c.id}, 'motorista', this.value)" class="w-full bg-slate-50 dark:bg-slate-800 rounded-xl px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="">Selecionar motorista...</option>
+                ${driverOptions.map(p => `<option value="${p}" ${c.motorista === p ? "selected" : ""}>${p}</option>`).join("")}
+              </select>
+            </div>
+
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="text-[10px] font-semibold text-slate-400 block mb-0.5">Gasolina (R$)</label>
@@ -703,10 +758,16 @@
               </div>
             </div>
 
+            <!-- Porta-malas -->
+            <div>
+              <label class="text-[10px] font-semibold text-slate-400 block mb-0.5">Porta-malas (o que vai neste carro)</label>
+              <textarea rows="2" placeholder="Ex: Cooler, carvão, caixa de bebidas, mochilas..." onchange="updateCarField(${c.id}, 'portaMalas', this.value)" class="w-full bg-slate-50 dark:bg-slate-800 rounded-xl px-2.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none">${c.portaMalas || ""}</textarea>
+            </div>
+
             <div class="flex flex-wrap gap-1.5 pt-1">
               ${(c.ocupantes || []).map(p => `
-                <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 text-xs font-semibold">
-                  <span>${p}</span>
+                <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 rounded-lg px-2 py-1 text-xs font-semibold ${c.motorista === p ? "ring-1 ring-amber-500/60" : ""}">
+                  <span>${c.motorista === p ? "🚗 " : ""}${p}</span>
                   <button onclick="moveTravelerToCar('${p}', '')" class="text-slate-400 hover:text-rose-500 ml-0.5" title="Remover">×</button>
                 </div>`).join("")}
             </div>
@@ -715,9 +776,10 @@
     }
 
     function renderCompras() {
-      document.getElementById("menu-sexta").value = state.cardapio.sexta || "";
-      document.getElementById("menu-sabado").value = state.cardapio.sabado || "";
-      document.getElementById("menu-domingo").value = state.cardapio.domingo || "";
+      document.getElementById("menu-sexta-jantar").value = state.cardapio.sextaJantar || "";
+      document.getElementById("menu-sabado-almoco").value = state.cardapio.sabadoAlmoco || "";
+      document.getElementById("menu-sabado-jantar").value = state.cardapio.sabadoJantar || "";
+      document.getElementById("menu-domingo-almoco").value = state.cardapio.domingoAlmoco || "";
 
       const total = state.compras.reduce((s, i) => s + (Number(i.valor) || 0), 0);
       document.getElementById("compras-total").textContent = fmt(total);
@@ -797,6 +859,7 @@
     }
 
     function renderAll() {
+      renderHero();
       renderHospedagem();
       renderCarros();
       renderCompras();
